@@ -22,6 +22,7 @@ func NewRouter(wsService *websocket.WebSocketService, pluginService *service.Plu
 	// Main API routes
 	router.HandleFunc("/version", handler.GetVersion).Methods("GET", "OPTIONS")
 	router.HandleFunc("/health", handler.HealthCheckHandler).Methods("GET", "OPTIONS")
+	router.HandleFunc("/calendar/ics", handler.GetCalendarICS).Methods("POST", "OPTIONS")
 
 	// /db
 	databaseRouter := router.PathPrefix("/db").Subrouter()

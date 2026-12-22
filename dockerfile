@@ -1,5 +1,5 @@
 # --- 1️⃣ Build GO Backend ---
-FROM --platform=$BUILDPLATFORM golang:1.27.4-alpine AS go-builder
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine AS go-builder
 
 ARG TARGETOS
 ARG TARGETARCH
@@ -14,7 +14,7 @@ RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
     go build -trimpath -ldflags="-s -w" -o /smartmirror-api .
 
 # --- 2️⃣ Build Angular Frontend ---
-FROM node:22-alpine AS ng-builder
+FROM node:24-alpine AS ng-builder
 WORKDIR /app/web
 
 # 2️⃣:1️⃣ Nur Lockfile + package.json kopieren für Cache
@@ -31,7 +31,7 @@ RUN npm run build
 # RUN npm run build -- --output-path=dist/web
 
 # --- 3️⃣ Final Image ---
-FROM alpine:3.24
+FROM alpine:3.25
 
 # Install dependencies
 RUN apk add --no-cache bash nginx curl unzip ca-certificates
