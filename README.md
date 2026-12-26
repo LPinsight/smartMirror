@@ -58,7 +58,10 @@ Plugins werden im container unter `/app/plugins` gespeichert. Die API lädt die 
 
 ### vorhandene Plugins (Stand 18.11.2025)
 
+- [Header-Plugin](https://github.com/LPinsight/smartMirror-plugin-header)
 - [Wetter-Plugin](https://github.com/LPinsight/smartMirror-plugin-weather)
+- [Kalender-Plugin](https://github.com/LPinsight/smartMirror-plugin-kalender)
+- [Tankerkönig-Plugin](https://github.com/LPinsight/smartMirror-plugin-tankerkoenig)
 
 ### Plugins selber entwerfen
 
